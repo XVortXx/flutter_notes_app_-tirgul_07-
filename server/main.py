@@ -72,5 +72,11 @@ def add_note(new_note: NewNote) -> Note:
     return note
 
 
-# ---------- YOUR TASK (R1): delete a note ----------
-# Write a new endpoint here:  @app.delete("/notes/{note_id}")
+# ---------- R1: delete a note ----------
+@app.delete("/notes/{note_id}", tags=["פתקים"], summary="מחיקת פתק")
+def delete_note(note_id: int) -> Note:
+    for note in notes:
+        if note.id == note_id:
+            notes.remove(note)
+            return note
+    raise HTTPException(status_code=404, detail="אין פתק כזה")
